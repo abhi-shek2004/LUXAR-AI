@@ -1,26 +1,318 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── LUXAR AI Design System ───────────────────────────────────────────────── */
+
+@theme {
+  /* Core palette */
+  --color-void: #030014;
+  --color-abyss: #070321;
+  --color-deep: #0a0a2e;
+  --color-surface: #0f0f3d;
+  --color-elevated: #1a1a5c;
+
+  /* Neural blues */
+  --color-neural-primary: #4f46e5;
+  --color-neural-light: #818cf8;
+  --color-neural-bright: #a5b4fc;
+  --color-neural-glow: #c7d2fe;
+
+  /* Quantum purples */
+  --color-quantum-primary: #7c3aed;
+  --color-quantum-light: #a78bfa;
+  --color-quantum-bright: #c4b5fd;
+
+  /* Plasma greens */
+  --color-plasma-core: #10b981;
+  --color-plasma-light: #34d399;
+  --color-plasma-bright: #6ee7b7;
+
+  /* Energy cyans */
+  --color-energy-core: #06b6d4;
+  --color-energy-light: #22d3ee;
+  --color-energy-bright: #67e8f9;
+
+  /* Status */
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-success: #10b981;
+  --color-info: #3b82f6;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-neural-flow: neuralFlow 4s linear infinite;
+  --animate-particle-drift: particleDrift 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-orbit: orbit 20s linear infinite;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Global Reset & Base ──────────────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-void);
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neural-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neural-light);
+}
+
+/* ─── Selection ────────────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(79, 70, 229, 0.4);
+  color: #f8fafc;
+}
+
+/* ─── Keyframes ────────────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(0.5deg); }
+  50% { transform: translateY(-20px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-0.5deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    opacity: 0.6;
+    filter: brightness(1);
+  }
+  50% { 
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes neuralFlow {
+  0% { 
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% { 
+    background-position: 0% 50%;
+    filter: hue-rotate(15deg);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1); 
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translate(20px, -30px) scale(1.1); 
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translate(-10px, -60px) scale(0.9); 
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translate(15px, -30px) scale(1.05); 
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(var(--orbit-radius, 100px)) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(var(--orbit-radius, 100px)) rotate(-360deg); }
+}
+
+@keyframes fadeInUp {
+  0% { 
+    opacity: 0; 
+    transform: translateY(40px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(79, 70, 229, 0.2); }
+  50% { border-color: rgba(129, 140, 248, 0.5); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes dataStream {
+  0% { 
+    transform: translateY(-100%) scaleY(0.5); 
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { 
+    transform: translateY(100vh) scaleY(0.5); 
+    opacity: 0;
+  }
+}
+
+/* ─── Glassmorphism Utilities ──────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(15, 15, 61, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+}
+
+.glass-hover:hover {
+  background: rgba(15, 15, 61, 0.6);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.glass-depth-1 {
+  background: rgba(15, 15, 61, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(129, 140, 248, 0.1);
+}
+
+.glass-depth-2 {
+  background: rgba(15, 15, 61, 0.5);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+.glass-depth-3 {
+  background: rgba(15, 15, 61, 0.7);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+/* ─── Gradient Text ────────────────────────────────────────────────────────── */
+
+.gradient-text-neural {
+  background: linear-gradient(135deg, #818cf8, #c7d2fe, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-plasma {
+  background: linear-gradient(135deg, #10b981, #06b6d4, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-quantum {
+  background: linear-gradient(135deg, #a78bfa, #ec4899, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-aurora {
+  background: linear-gradient(135deg, #06b6d4, #10b981, #a78bfa, #ec4899);
+  background-size: 300% 300%;
+  animation: gradientShift 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Effects ─────────────────────────────────────────────────────────── */
+
+.glow-neural {
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.3),
+              0 0 40px rgba(79, 70, 229, 0.1),
+              inset 0 0 20px rgba(79, 70, 229, 0.05);
+}
+
+.glow-plasma {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3),
+              0 0 40px rgba(16, 185, 129, 0.1),
+              inset 0 0 20px rgba(16, 185, 129, 0.05);
+}
+
+.glow-energy {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3),
+              0 0 40px rgba(6, 182, 212, 0.1),
+              inset 0 0 20px rgba(6, 182, 212, 0.05);
+}
+
+.glow-quantum {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3),
+              0 0 40px rgba(124, 58, 237, 0.1),
+              inset 0 0 20px rgba(124, 58, 237, 0.05);
+}
+
+/* ─── Neural Pattern Overlay ───────────────────────────────────────────────── */
+
+.neural-grid {
+  background-image:
+    linear-gradient(rgba(79, 70, 229, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 70, 229, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.neural-dots {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.15) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
