@@ -14,7 +14,7 @@ export function CommandPalette() {
 
   const [input, setInput] = useState("");
 
-  const { messages, sendMessage, status } = useChat();
+  const { messages, append, status } = useChat();
 
   const isLoading = status === 'submitted' || status === 'streaming';
 
@@ -179,7 +179,7 @@ export function CommandPalette() {
                   e.preventDefault();
                   if (!input.trim()) return;
                   setThinking(true);
-                  sendMessage({ role: 'user', content: input } as any);
+                  append({ role: 'user', content: input } as any);
                   setInput('');
                 }}
                 className="relative"

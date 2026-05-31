@@ -10,7 +10,7 @@ export function AssistantChatbot() {
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, append, status } = useChat({
     api: "/api/assistant",
   } as any);
 
@@ -116,7 +116,7 @@ export function AssistantChatbot() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!input.trim()) return;
-                  sendMessage({ role: "user", content: input } as any);
+                  append({ role: "user", content: input } as any);
                   setInput("");
                 }}
                 className="relative flex items-center"
