@@ -22,5 +22,5 @@ Use formatting (bullet points, bold text) where appropriate to make information 
     messages,
   });
 
-  return result.toTextStreamResponse();
+  return result.toUIMessageStreamResponse();
 }

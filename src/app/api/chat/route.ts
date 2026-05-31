@@ -54,5 +54,5 @@ IMPORTANT RULES:
     },
   });
 
-  return result.toTextStreamResponse();
+  return result.toUIMessageStreamResponse();
 }
