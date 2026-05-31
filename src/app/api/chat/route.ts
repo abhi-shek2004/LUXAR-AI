@@ -34,17 +34,22 @@ IMPORTANT RULES:
       delegateTaskToAgent: tool({
         description: 'Delegate a specific task to a specialized agent in the 3D ecosystem and wait for its detailed response.',
         parameters: z.object({
-          id: z.string().describe('The ID of the agent (e.g., a1, a2, ... a9)'),
-          role: z.enum(['ceo', 'research', 'coding', 'security', 'data', 'writer', 'critic', 'memory', 'execution']).describe('The role of the specialized agent'),
+          agentId: z.enum(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9']).describe('The ID of the agent to delegate to (e.g. a2 for research)'),
           task: z.string().describe('The specific prompt or task description for the agent to execute'),
         }),
-        execute: async ({ id, role, task }: { id: string, role: string, task: string }) => {
+        execute: async ({ agentId, task }: { agentId: string, task: string }) => {
+          const roleMap: Record<string, AgentRole> = {
+            'a1': 'ceo', 'a2': 'research', 'a3': 'data', 'a4': 'critic', 
+            'a5': 'coding', 'a6': 'writer', 'a7': 'security', 'a8': 'execution', 'a9': 'memory'
+          };
+          const role = roleMap[agentId] || 'research';
+          
           // This will execute on the server and take a few seconds
           const agentResponse = await executeAgentTask(role as AgentRole, task);
           
           return {
             success: true,
-            agentId: id,
+            agentId,
             role,
             task,
             result: agentResponse
