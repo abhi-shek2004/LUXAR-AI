@@ -150,9 +150,9 @@ export function CommandPalette() {
                           {tool.state === 'result' && (
                             <>
                               <div className="text-neural-primary mt-2 mb-2">✓ Agent Task Completed</div>
-                              {tool.result && tool.result.result && (
-                                <div className="p-3 bg-white/5 rounded text-slate-300 font-sans text-sm mt-2 max-h-[300px] overflow-y-auto">
-                                  {tool.result.result}
+                              {tool.result && (
+                                <div className="p-3 bg-white/5 rounded text-slate-300 font-sans text-sm mt-2 max-h-[300px] overflow-y-auto whitespace-pre-wrap">
+                                  {typeof tool.result === 'object' ? (tool.result.result || JSON.stringify(tool.result, null, 2)) : String(tool.result)}
                                 </div>
                               )}
                             </>
