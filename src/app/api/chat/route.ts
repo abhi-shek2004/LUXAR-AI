@@ -1,4 +1,4 @@
-import { openai } from '@ai-sdk/openai';
+import { createOpenAI } from '@ai-sdk/openai';
 import { streamText, tool } from 'ai';
 import { z } from 'zod';
 import { executeAgentTask } from '@/lib/agents/executor';
@@ -7,11 +7,16 @@ import type { AgentRole } from '@/types';
 // Allow streaming responses up to 60 seconds (since we have backend sub-agent LLM calls now)
 export const maxDuration = 60;
 
+const nvidia = createOpenAI({
+  baseURL: 'https://integrate.api.nvidia.com/v1',
+  apiKey: process.env.NVIDIA_API_KEY,
+});
+
 export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: openai('gpt-4o'),
+    model: nvidia('openai/gpt-oss-120b'),
     system: `You are the LUXAR AI Orchestrator, an advanced multi-agent enterprise intelligence system.
 You exist to coordinate and direct specialized agents to solve complex problems for the user.
 You are running within a cinematic, high-performance WebGL environment.
