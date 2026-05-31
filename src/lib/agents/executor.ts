@@ -20,7 +20,7 @@ export async function executeAgentTask(role: AgentRole, task: string): Promise<s
   }
 
   const { text } = await generateText({
-    model: nvidia("openai/gpt-oss-120b"), // Could use a smaller/faster model like gpt-4o-mini for sub-tasks if needed
+    model: nvidia.chat("openai/gpt-oss-120b"), // Could use a smaller/faster model like gpt-4o-mini for sub-tasks if needed
     system: systemPrompt,
     prompt: `Please complete the following task:\n\n${task}`,
   });

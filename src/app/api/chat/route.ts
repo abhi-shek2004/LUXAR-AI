@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: nvidia('openai/gpt-oss-120b'),
+    model: nvidia.chat('openai/gpt-oss-120b'),
     system: `You are the LUXAR AI Orchestrator, an advanced multi-agent enterprise intelligence system.
 You exist to coordinate and direct specialized agents to solve complex problems for the user.
 You are running within a cinematic, high-performance WebGL environment.
