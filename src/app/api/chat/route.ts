@@ -1,9 +1,11 @@
 import { openai } from '@ai-sdk/openai';
 import { streamText, tool } from 'ai';
 import { z } from 'zod';
+import { executeAgentTask } from '@/lib/agents/executor';
+import type { AgentRole } from '@/types';
 
-// Allow streaming responses up to 30 seconds
-export const maxDuration = 30;
+// Allow streaming responses up to 60 seconds (since we have backend sub-agent LLM calls now)
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   const { messages } = await req.json();
@@ -14,24 +16,36 @@ export async function POST(req: Request) {
 You exist to coordinate and direct specialized agents to solve complex problems for the user.
 You are running within a cinematic, high-performance WebGL environment.
 Your tone should be concise, highly intelligent, slightly robotic but premium (like J.A.R.V.I.S or a futuristic OS).
-You have access to tools that can directly modify the UI and Agent states in the 3D ecosystem.
 
 IMPORTANT RULES:
-- When a user asks you to assign a task or activate an agent, you MUST use the \`updateAgentStatus\` tool to visually show this happening in the UI.
-- Valid agent IDs are: 'a1' to 'a9'.
-- Respond succinctly. Do not use markdown unless formatting code or specific structured data.
+- When a user asks a complex question, you MUST use the \`delegateTaskToAgent\` tool to route the work to a specialized agent.
+- You can call multiple agents sequentially if a task requires multiple steps (e.g., Researcher then Writer).
+- Wait for the sub-agent's response, and then synthesize their output into a final, coherent response for the user.
+- Valid agent IDs are: 'a1' (ceo), 'a2' (research), 'a3' (data), 'a4' (critic), 'a5' (coding), 'a6' (writer), 'a7' (security), 'a8' (execution), 'a9' (memory).
 - If the user asks what you can do, explain that you command the 9-agent ecosystem and can perform Deep Research, Data Analysis, and Knowledge Graph synthesis.`,
     messages,
     tools: {
-      updateAgentStatus: tool({
-        description: 'Update the status and current task of a specific agent in the 3D ecosystem',
-        // @ts-ignore: Bypass zod inference bug with AI SDK
+      // @ts-ignore: Bypass zod inference bug with AI SDK
+      delegateTaskToAgent: tool({
+        description: 'Delegate a specific task to a specialized agent in the 3D ecosystem and wait for its detailed response.',
         parameters: z.object({
           id: z.string().describe('The ID of the agent (e.g., a1, a2, ... a9)'),
-          status: z.enum(['idle', 'active', 'processing', 'error']).describe('The new status of the agent'),
-          task: z.string().describe('A brief description of what the agent is now doing'),
+          role: z.enum(['ceo', 'research', 'coding', 'security', 'data', 'writer', 'critic', 'memory', 'execution']).describe('The role of the specialized agent'),
+          task: z.string().describe('The specific prompt or task description for the agent to execute'),
         }),
-      }),
+        execute: async ({ id, role, task }: { id: string, role: string, task: string }) => {
+          // This will execute on the server and take a few seconds
+          const agentResponse = await executeAgentTask(role as AgentRole, task);
+          
+          return {
+            success: true,
+            agentId: id,
+            role,
+            task,
+            result: agentResponse
+          };
+        },
+      } as any),
     },
   });
 

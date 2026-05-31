@@ -29,14 +29,17 @@ export function CommandPalette() {
     messages.forEach(m => {
       const toolInvocations = (m as any).toolInvocations || ((m as any).parts?.filter((p: any) => p.type === 'tool-invocation')?.map((p: any) => p.toolInvocation) || []);
       toolInvocations.forEach((tool: any) => {
-        if (
-          tool.toolName === 'updateAgentStatus' && 
-          tool.state === 'call' && 
-          !processedToolCalls.current.has(tool.toolCallId)
-        ) {
-          processedToolCalls.current.add(tool.toolCallId);
-          const { id: agentId, status: toolStatus, task } = tool.args;
-          updateAgent(agentId, { status: toolStatus, currentTask: task });
+        if (tool.toolName === 'delegateTaskToAgent') {
+          const { id: agentId, task } = tool.args;
+          
+          if (tool.state === 'call' && !processedToolCalls.current.has(`${tool.toolCallId}-call`)) {
+            processedToolCalls.current.add(`${tool.toolCallId}-call`);
+            updateAgent(agentId, { status: 'processing', currentTask: task });
+          } else if (tool.state === 'result' && !processedToolCalls.current.has(`${tool.toolCallId}-result`)) {
+            processedToolCalls.current.add(`${tool.toolCallId}-result`);
+            // Reset back to idle after completion
+            updateAgent(agentId, { status: 'idle', currentTask: undefined });
+          }
         }
       });
     });
@@ -139,7 +142,13 @@ export function CommandPalette() {
                             {JSON.stringify(tool.args, null, 2)}
                           </div>
                           {tool.state === 'call' && (
-                            <div className="text-emerald-400 mt-2">✓ Call Sent</div>
+                            <div className="text-emerald-400 mt-2 flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              Task Delegated. Awaiting Sub-Agent...
+                            </div>
+                          )}
+                          {tool.state === 'result' && (
+                            <div className="text-neural-primary mt-2">✓ Agent Task Completed</div>
                           )}
                         </div>
                       ))}

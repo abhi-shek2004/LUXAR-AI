@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { AssistantChatbot } from "@/components/ui/AssistantChatbot";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "LUXAR AI — Autonomous Enterprise Intelligence Operating System",
@@ -49,7 +53,10 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-void text-white antialiased">{children}</body>
+      <body className={`${inter.className} bg-void text-white antialiased`}>
+        {children}
+        <AssistantChatbot />
+      </body>
     </html>
   );
 }
